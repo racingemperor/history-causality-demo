@@ -83,7 +83,7 @@ main { min-width:0; padding:0 34px 26px; outline:none; }
 .banner-art > p { font:11px/1.8 Georgia,serif; letter-spacing:2px; margin-top:8px; }
 .banner-art > p span { padding:0 6px; }
 .learning-layout { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:22px; align-items:start; margin-top:24px; }
-.learning-content { position:relative; isolation:isolate; min-width:0; background:var(--white) url("./assets/paper-grain.svg"); padding:24px; border:1px solid #e4d8c2; border-radius:18px; box-shadow:var(--shadow); }
+.learning-content { --muted:#4e4435; position:relative; isolation:isolate; min-width:0; background:var(--white) url("./assets/paper-grain.svg"); padding:24px; border:1px solid #e4d8c2; border-radius:18px; box-shadow:var(--shadow); }
 .learning-content[data-theme]::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:.27; background-image:linear-gradient(to bottom,var(--white),transparent 95px,transparent 280px,var(--white) 480px),linear-gradient(95deg,var(--white),#fffcf500 70%),var(--study-art); background-position:0 0,0 0,right 75px; background-size:100% 100%,100% 100%,min(100%,650px) auto; background-repeat:no-repeat; }
 .learning-content[data-theme="pre"],.learning-content[data-theme="map"] { --study-art:url("./assets/china-japan-1844.webp"); }
 .learning-content[data-theme="spark"] { --study-art:url("./assets/canton-river.webp"); }
