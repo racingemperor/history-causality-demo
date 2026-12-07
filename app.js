@@ -1,4 +1,4 @@
-/* 知因 · Sequential learning demo. Answers remain in the current browser. */
+/* 建构 · Sequential learning demo. Answers remain in the current browser. */
 'use strict';
 const { layers, hasAnswerContent, validateLayer, gradeEssay, gradeConnection, resolvePage, firstUnfinishedLayer, referenceAnswers } = HistoryLogic;
 const { submitAttempt, revealAnswer, revealAfterPost, scoreLayer, summarizePractice } = HistoryPractice;
@@ -8,6 +8,12 @@ let toastTimer, resetArmed = false, hintsOpen = false;
 const main = document.getElementById('main');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const rubricNames = ['区分根本原因与直接诱因', '事件时序与先后关系', '阐明因果传导关系'];
+// Lucide icons (ISC): layers, hourglass, git-branch. Decorative beside the rubric labels.
+const rubricIcons = [
+  '<path d="m12 3 10 5-10 5L2 8Z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/>',
+  '<path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+  '<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>'
+];
 const showScore = result => result.total;
 const dimension = (result, i) => result ? result.dimensions[i] : '未完成';
 function toast(message) { const el = document.getElementById('toast'); el.textContent = message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4500); }
@@ -48,7 +54,7 @@ function updateHints() {
 }
 function pageHeader(eyebrow, title, intro, meta) {
   const isQuestion = ['pre', 'canvas', 'post'].includes(state.page);
-  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-paper art-paper-back"></div><div class="art-paper art-paper-front"><span>为什么？</span><i></i><i></i><div class="art-flow"><b></b><em>→</em><b></b></div></div><span class="art-spark">✳</span></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content">${isQuestion ? `<div class="study-tools"><p><span class="study-dot" aria-hidden="true"></span>${state.page === 'canvas' ? state.active === 5 ? '连接你的推导' : '专注当前这一层' : state.page === 'pre' ? '从已有的理解开始' : '试着独立解释一次'}</p><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
+  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="archive-compass"><span>N</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div><p>1840 <span>—</span> 1842</p></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content">${isQuestion ? `<div class="study-tools"><p><span class="study-dot" aria-hidden="true"></span>${state.page === 'canvas' ? state.active === 5 ? '连接你的推导' : '专注当前这一层' : state.page === 'pre' ? '从已有的理解开始' : '试着独立解释一次'}</p><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
 }
 const footer = () => `</article>${['pre', 'canvas', 'post'].includes(state.page) ? '<aside class="learning-rail" id="learning-rail" aria-label="本次学习概览">' + learningOverview() + '</aside>' : ''}</div><footer class="bottom-caption"><span>知其然，也知其所以然。</span><span>本次作答随页面刷新重新开始</span></footer>`;
 function learningOverview() {
@@ -60,7 +66,7 @@ function updateLearningOverview() {
   const rail = document.getElementById('learning-rail');
   if (rail) rail.innerHTML = learningOverview();
 }
-function rubric() { return `<div class="rubric-strip">${rubricNames.map((name, i) => `<div class="rubric-item"><strong>${name}</strong><span>${[4, 3, 3][i]}<small> 分</small></span></div>`).join('')}</div>`; }
+function rubric() { return `<div class="rubric-strip">${rubricNames.map((name, i) => `<div class="rubric-item"><svg class="rubric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${rubricIcons[i]}</svg><strong>${name}</strong><span>${[4, 3, 3][i]}<small> 分</small></span></div>`).join('')}</div>`; }
 function stageNavigation(backAction, backLabel, skipLabel) {
   return `<div class="layer-bottom stage-bottom"><p class="quiet-meta">返回或跳过会保留已填写的内容。</p><div class="layer-nav"><button type="button" class="button secondary small previous-layer" data-action="${backAction}"><span aria-hidden="true">←</span>${backLabel}</button><button type="button" class="button secondary small skip-layer" data-action="skip-stage">${skipLabel}<span aria-hidden="true">→</span></button></div></div>`;
 }
@@ -226,8 +232,8 @@ document.addEventListener('click', event => {
   }
   if (action === 'continue-training' && state.page === 'canvas' && state.active === 5 && state.trainingFinished) { state.skippedTraining = false; return go('post'); }
   if (action === 'export' && state.page === 'report') {
-    const record = { title: '知因 · 第一次鸦片战争学习记录', exportedAt: new Date().toISOString(), scoringNotice: '按正确概念与传导关系给分，错误或未答到的要点计0分；未作答与跳过不记零分。', pre: state.pre ? { answer: state.preText, ...state.pre } : null, post: state.post ? { answer: state.postText, ...state.post } : null, drafts: { pre: state.preText, post: state.postText }, methodHints: state.methodHints, skipped: { pre: state.skippedPre, training: state.skippedTraining, post: state.skippedPost, connections: state.skippedLinks }, submissions: state.submissions, practiceScore: summarizePractice(state), connectionScores: state.linkResults, layers: state.items.map((item, i) => ({ layer: layers[i].title, ...item })), connections: state.links };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = '知因-鸦片战争-学习记录.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('学习记录已导出，包含原文、识别依据与提示使用情况。');
+    const record = { title: '建构 · 第一次鸦片战争学习记录', exportedAt: new Date().toISOString(), scoringNotice: '按正确概念与传导关系给分，错误或未答到的要点计0分；未作答与跳过不记零分。', pre: state.pre ? { answer: state.preText, ...state.pre } : null, post: state.post ? { answer: state.postText, ...state.post } : null, drafts: { pre: state.preText, post: state.postText }, methodHints: state.methodHints, skipped: { pre: state.skippedPre, training: state.skippedTraining, post: state.skippedPost, connections: state.skippedLinks }, submissions: state.submissions, practiceScore: summarizePractice(state), connectionScores: state.linkResults, layers: state.items.map((item, i) => ({ layer: layers[i].title, ...item })), connections: state.links };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = '建构-鸦片战争-学习记录.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('学习记录已导出，包含原文、识别依据与提示使用情况。');
   }
 });
 main.addEventListener('input', event => {
