@@ -3,36 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ec">
+  <meta name="theme-color" content="#f4f3f9">
   <meta name="description" content="第一次鸦片战争五层因果推演：用自主填空、阶梯提示与前后测，练习历史因果思维。">
   <title>知因 · 历史因果实验室</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=8">
-  <link rel="stylesheet" href="./causal-map.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./causal-map.css?v=2">
   <script src="./assessment.js?v=9" defer></script>
   <script src="./logic.js?v=3" defer></script>
   <script src="./voice.js?v=2" defer></script>
   <script src="./practice.js?v=4" defer></script>
   <script src="./causal-map.js?v=1" defer></script>
-  <script src="./app.js?v=13" defer></script>
+  <script src="./app.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="知因 首页"><span class="brand-mark" aria-hidden="true">因</span><strong>知因</strong><span class="brand-sub">历史因果实验室</span></a>
-    <button class="text-button" id="about-button">学习说明 <span aria-hidden="true">↗</span></button>
-  </header>
-  <div class="workspace">
-    <aside class="sidebar">
-      <div class="course-label">中国近代史 · 专题一</div>
-      <h1>第一次<br>鸦片战争</h1>
-      <p class="period">1840 — 1842</p>
-      <div class="sidebar-rule"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="课程与学习状态">
+      <a class="brand" href="./" aria-label="知因 首页"><span class="brand-mark" aria-hidden="true">因</span><span><strong>知因</strong><small>历史因果实验室</small></span></a>
+      <p class="sidebar-label">学习空间</p>
+      <div class="workspace-current" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>学习工作台</span></div>
       <p class="current-stage" id="current-stage" aria-label="当前学习内容"></p>
-      <div class="side-note"><span class="small-line" aria-hidden="true"></span><p>从一个事件，<br>追问到它背后的时代。</p><span>每一层，都由你推导。</span></div>
-      <div class="sidebar-bottom">HISTORY, THROUGH REASONING.<br><span>交互教学 Demo · 刷新重新开始</span></div>
+      <section class="sidebar-course" aria-labelledby="course-title">
+        <div class="course-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 7c-3-3-7-3-9-2v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 2Z"/><path d="M12 7v14M6 9h3m-3 4h3m6-4h3m-3 4h3"/></svg></div>
+        <p class="course-label">中国近代史 · 专题一</p>
+        <h1 id="course-title">第一次鸦片战争</h1>
+        <p class="period">1840 — 1842</p>
+        <div class="course-divider"></div>
+        <p class="course-description">从一个事件，<br>追问到它背后的时代。</p>
+      </section>
+      <a class="sidebar-resource" href="https://github.com/racingemperor/history-causality-demo/blob/main/SCORING.md" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h5"/></svg>评分规则<span aria-hidden="true">↗</span></a>
+      <div class="sidebar-bottom"><span class="sidebar-monogram" aria-hidden="true">知</span><div><strong>每一层，由你推导</strong><small>HISTORY, THROUGH REASONING</small></div></div>
     </aside>
-    <main id="main" tabindex="-1"></main>
+    <div class="app-area">
+      <header class="site-header">
+        <div class="header-location"><span class="mobile-brand" aria-hidden="true">因</span><span>我的学习 <span class="breadcrumb-slash" aria-hidden="true">/</span><strong>历史因果推演</strong></span></div>
+        <button class="guide-button" id="about-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>学习说明</span></button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
   </div>
   <dialog id="about-dialog" aria-labelledby="about-title">
     <div class="dialog-top"><span class="eyebrow">使用说明</span><button class="icon-button" id="close-about" aria-label="关闭学习说明">×</button></div>

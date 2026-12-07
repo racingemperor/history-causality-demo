@@ -44,10 +44,22 @@ function hintButtonText() { const hint = currentHint(); return `${hintsOpen ? '�
 function updateHints() {
   document.getElementById('page-hints').outerHTML = hintPanel();
   const button = document.querySelector('[data-action="toggle-hints"]');
-  button.innerHTML = hintButtonText(); button.setAttribute('aria-expanded', String(hintsOpen));
+  button.innerHTML = hintButtonText(); button.setAttribute('aria-expanded', String(hintsOpen)); updateLearningOverview();
 }
-const pageHeader = (eyebrow, title, intro, meta) => `<div class="page-top"><span class="eyebrow">${eyebrow}</span><div class="page-tools"><span class="quiet-meta">${meta}</span>${['pre', 'canvas', 'post'].includes(state.page) ? `<button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button>` : ''}</div></div><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p>${['pre', 'canvas', 'post'].includes(state.page) ? hintPanel() : ''}`;
-const footer = () => '<div class="bottom-caption"><span>知其然，也知其所以然。</span><span>刷新后重新开始第一遍作答 · 教学演示版</span></div>';
+function pageHeader(eyebrow, title, intro, meta) {
+  const isQuestion = ['pre', 'canvas', 'post'].includes(state.page);
+  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-paper art-paper-back"></div><div class="art-paper art-paper-front"><span>为什么？</span><i></i><i></i><div class="art-flow"><b></b><em>→</em><b></b></div></div><span class="art-spark">✳</span></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content">${isQuestion ? `<div class="study-tools"><p><span class="study-dot" aria-hidden="true"></span>${state.page === 'canvas' ? state.active === 5 ? '连接你的推导' : '专注当前这一层' : state.page === 'pre' ? '从已有的理解开始' : '试着独立解释一次'}</p><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
+}
+const footer = () => `</article>${['pre', 'canvas', 'post'].includes(state.page) ? '<aside class="learning-rail" id="learning-rail" aria-label="本次学习概览">' + learningOverview() + '</aside>' : ''}</div><footer class="bottom-caption"><span>知其然，也知其所以然。</span><span>本次作答随页面刷新重新开始</span></footer>`;
+function learningOverview() {
+  const practice = summarizePractice(state), hints = state.items.reduce((n, item) => n + item.hints, 0) + Object.values(state.methodHints).reduce((a, b) => a + b, 0);
+  const context = state.page === 'canvas' ? state.active === 5 ? ['因果连接', '把两端的要素连起来，解释中间发生了什么。'] : [layers[state.active].title, layers[state.active].subtitle] : state.page === 'pre' ? ['初始思考', '先记录你已经知道的内容，不必急着追求完整。'] : ['独立论证', '用自己的语言，说明长期动因如何转化为具体事件。'];
+  return `<section class="overview-card"><div class="card-heading"><h3>本次练习</h3><span>实时记录</span></div><div class="progress-donut" style="--progress:${practice.graded / 9 * 100}%" role="img" aria-label="9道练习已提交${practice.graded}题"><div><strong>${practice.graded}<small>/ 9</small></strong><span>练习已提交</span></div></div><dl class="overview-stats"><div><dt>因果填空</dt><dd>${state.items.filter(item => item.feedback).length}<span> / 5</span></dd></div><div><dt>关系连接</dt><dd>${state.linkResults ? state.linkResults.filter(n => n !== null).length : 0}<span> / 4</span></dd></div></dl><p class="overview-footnote">提交即可继续，得分最后汇总。</p></section><section class="focus-card"><div class="focus-heading"><span class="focus-mark" aria-hidden="true">↗</span><p>当前专注</p></div><h3>${context[0]}</h3><p>${context[1]}</p></section><section class="notes-card"><h3>给思考留一点空间</h3><p>先试着回答，需要时再展开提示。意思说清楚就好，不必照抄原句。</p><div class="hint-usage"><span>已使用提示</span><strong>${hints}<small> 次</small></strong></div></section>`;
+}
+function updateLearningOverview() {
+  const rail = document.getElementById('learning-rail');
+  if (rail) rail.innerHTML = learningOverview();
+}
 function rubric() { return `<div class="rubric-strip">${rubricNames.map((name, i) => `<div class="rubric-item"><strong>${name}</strong><span>${[4, 3, 3][i]}<small> 分</small></span></div>`).join('')}</div>`; }
 function stageNavigation(backAction, backLabel, skipLabel) {
   return `<div class="layer-bottom stage-bottom"><p class="quiet-meta">返回或跳过会保留已填写的内容。</p><div class="layer-nav"><button type="button" class="button secondary small previous-layer" data-action="${backAction}"><span aria-hidden="true">←</span>${backLabel}</button><button type="button" class="button secondary small skip-layer" data-action="skip-stage">${skipLabel}<span aria-hidden="true">→</span></button></div></div>`;
@@ -140,6 +152,7 @@ function reportPage() {
 }
 function render() {
   voice.cancel(); state.page = resolvePage(state, state.page);
+  document.body.dataset.page = state.page;
   document.getElementById('current-stage').textContent = { pre: '当前 · 初始思考', canvas: state.active === 5 ? '当前 · 连接因果' : '当前 · 因果推演', post: '当前 · 迁移检验', report: '当前 · 学习回顾', map: '当前 · 因果复盘' }[state.page];
   main.innerHTML = state.page === 'pre' ? testPage('pre') : state.page === 'canvas' ? canvasPage() : state.page === 'post' ? testPage('post') : state.page === 'map' ? causalMapPage() : reportPage();
 }
@@ -220,8 +233,8 @@ document.addEventListener('click', event => {
 main.addEventListener('input', event => {
   const input = event.target;
   if (input.id === 'essay') { document.getElementById('essay-error').textContent = ''; const mode = input.dataset.mode; state[mode + 'Text'] = input.value; if (state[mode]) { state[mode] = null; document.getElementById('essay-actions').innerHTML = essayActions(mode); } document.getElementById('word-count').textContent = `${input.value.length} 字 · 不限字数`; }
-  if (input.dataset.layerInput !== undefined) { const i = +input.dataset.layerInput, item = state.items[i]; item.text = input.value; if (item.ok || item.feedback || item.skipped) { item.ok = false; item.skipped = false; item.feedback = null; state.trained = false; state.trainingFinished = false; document.getElementById(`layer-${i}`).classList.remove('correct'); document.querySelector('.layer-status').textContent = '待重新提交'; document.getElementById('layer-feedback').textContent = ''; document.getElementById('layer-check-action').innerHTML = layerCheckAction(i); refreshPracticeAnswer(`layer-${i}`); updateCanvasProgress(); } }
-  if (input.dataset.link !== undefined) { document.getElementById('links-error').textContent = ''; state.links[+input.dataset.link] = input.value; state.linkResults = null; document.getElementById('connection-feedback').innerHTML = ''; state.trained = false; state.trainingFinished = false; refreshPracticeAnswer('connections'); }
+  if (input.dataset.layerInput !== undefined) { const i = +input.dataset.layerInput, item = state.items[i]; item.text = input.value; if (item.ok || item.feedback || item.skipped) { item.ok = false; item.skipped = false; item.feedback = null; state.trained = false; state.trainingFinished = false; document.getElementById(`layer-${i}`).classList.remove('correct'); document.querySelector('.layer-status').textContent = '待重新提交'; document.getElementById('layer-feedback').textContent = ''; document.getElementById('layer-check-action').innerHTML = layerCheckAction(i); refreshPracticeAnswer(`layer-${i}`); updateCanvasProgress(); updateLearningOverview(); } }
+  if (input.dataset.link !== undefined) { document.getElementById('links-error').textContent = ''; state.links[+input.dataset.link] = input.value; state.linkResults = null; document.getElementById('connection-feedback').innerHTML = ''; state.trained = false; state.trainingFinished = false; refreshPracticeAnswer('connections'); updateLearningOverview(); }
 });
 const dialog = document.getElementById('about-dialog');
 document.getElementById('about-button').addEventListener('click', () => { voice.cancel(); resetArmed = false; document.getElementById('reset-help').textContent = ''; dialog.showModal(); });
