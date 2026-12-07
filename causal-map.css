@@ -49,10 +49,10 @@
 .map-own-answer { white-space: pre-wrap; }
 .causal-outcomes { margin-top: 22px; }
 .causal-outcomes > h3 { text-align: center; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 22px; }
-.outcome-branches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; position: relative; padding-top: 18px; border-top: 1px solid var(--line); }
-.outcome-branches::before { content: ''; position: absolute; top: -16px; left: 50%; width: 1px; height: 16px; background: var(--line); }
+.outcome-branches { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; position: relative; padding-top: 18px; border-top: 1px solid #9a88b3; }
+.outcome-branches::before { content: ''; position: absolute; top: -16px; left: 50%; width: 1px; height: 16px; background: #9a88b3; }
 .outcome-branches > div { position: relative; padding: 16px; background: var(--soft); border-radius: 10px; }
-.outcome-branches > div::before { content: ''; position: absolute; left: 50%; top: -18px; height: 18px; width: 1px; background: var(--line); }
+.outcome-branches > div::before { content: ''; position: absolute; left: 50%; top: -18px; height: 18px; width: 1px; background: #9a88b3; }
 .outcome-branches h4 { font-size: 13px; margin: 0 0 5px; }
 .outcome-branches p { font-size: 12px; color: var(--muted); }
 .causal-takeaway { padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -79,7 +79,7 @@
 }
 @media (max-width: 680px) {
   .causal-map figcaption { flex-direction: column; }
-  .outcome-branches { grid-template-columns: 1fr; gap: 14px; padding: 0 0 0 18px; margin-left: 8px; border-top: 0; border-left: 1px solid var(--line); }
+  .outcome-branches { grid-template-columns: 1fr; gap: 14px; padding: 0 0 0 18px; margin-left: 8px; border-top: 0; border-left: 1px solid #9a88b3; }
   .outcome-branches::before { display: none; }
   .outcome-branches > div::before { left: -18px; top: 50%; height: 1px; width: 18px; }
   .causal-outcomes > h3 { text-align: left; margin-bottom: 16px; }
