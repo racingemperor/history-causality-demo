@@ -1,6 +1,6 @@
-/* 建构 · Sequential learning demo. Answers remain in the current browser. */
+/* 建构 · History causality learning demo. Answers remain in the current browser. */
 'use strict';
-const { layers, hasAnswerContent, validateLayer, gradeEssay, gradeConnection, resolvePage, firstUnfinishedLayer, referenceAnswers } = HistoryLogic;
+const { layers, hasAnswerContent, validateLayer, gradeEssay, gradeConnection, resolvePage, referenceAnswers } = HistoryLogic;
 const { submitAttempt, revealAnswer, revealAfterPost, scoreLayer, summarizePractice } = HistoryPractice;
 const fresh = () => HistoryPractice.createSession(layers);
 let state = fresh();
@@ -54,7 +54,8 @@ function updateHints() {
 }
 function pageHeader(eyebrow, title, intro, meta) {
   const isQuestion = ['pre', 'canvas', 'post'].includes(state.page);
-  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="archive-compass"><span>N</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div><p>1840 <span>—</span> 1842</p></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content">${isQuestion ? `<div class="study-tools"><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
+  const theme = state.page === 'canvas' ? state.active < 5 ? layers[state.active].id : 'connections' : state.page;
+  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="archive-compass"><span>N</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div><p>1840 <span>—</span> 1842</p></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content" data-theme="${theme}">${isQuestion ? `<div class="study-tools"><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
 }
 const footer = () => `</article>${['pre', 'canvas', 'post'].includes(state.page) ? '<aside class="learning-rail" id="learning-rail" aria-label="本次学习概览">' + learningOverview() + '</aside>' : ''}</div>`;
 function learningOverview() {
@@ -166,14 +167,15 @@ function render() {
 function learningOutline() {
   const status = (result, record, skipped) => result ? '已提交' : record.attempts.length ? '待重交' : skipped ? '已跳过' : '待进行';
   const steps = [
-    { title: '前测', current: state.page === 'pre', status: status(state.pre, state.submissions.pre, state.skippedPre) },
-    ...layers.map((layer, i) => ({ title: layer.title, current: state.page === 'canvas' && state.active === i, status: status(state.items[i].feedback, state.items[i], state.items[i].skipped || state.skippedTraining) })),
-    { title: '因果连接', current: state.page === 'canvas' && state.active === 5, status: status(state.linkResults, state.submissions.connections, state.skippedLinks || state.skippedTraining) },
-    { title: '后测', current: state.page === 'post', status: status(state.post, state.submissions.post, state.skippedPost) },
-    { title: '得分回顾与因果图', current: ['report', 'map'].includes(state.page), status: '待进行' }
+    { title: '前测', page: 'pre', current: state.page === 'pre', status: status(state.pre, state.submissions.pre, state.skippedPre) },
+    ...layers.map((layer, i) => ({ title: layer.title, page: 'canvas', layer: i, current: state.page === 'canvas' && state.active === i, status: status(state.items[i].feedback, state.items[i], state.items[i].skipped || state.skippedTraining) })),
+    { title: '因果连接', page: 'canvas', layer: 5, current: state.page === 'canvas' && state.active === 5, status: status(state.linkResults, state.submissions.connections, state.skippedLinks || state.skippedTraining) },
+    { title: '后测', page: 'post', current: state.page === 'post', status: status(state.post, state.submissions.post, state.skippedPost) },
+    { title: '得分回顾', page: 'report', current: state.page === 'report', status: '可查看' },
+    { title: '因果推理图', page: 'map', current: state.page === 'map', status: '可查看' }
   ];
   const current = steps.findIndex(step => step.current);
-  return steps.map((step, i) => `<li${step.current ? ' aria-current="step"' : ''}><span class="outline-marker" aria-hidden="true">${i + 1}</span><span class="outline-name">${step.title}</span><span class="outline-status">${step.current ? '当前' : i === current + 1 && step.status === '待进行' ? '下一步' : step.status}</span></li>`).join('');
+  return steps.map((step, i) => `<li><button class="outline-link" data-action="outline-go" data-page="${step.page}"${step.layer !== undefined ? ` data-layer="${step.layer}"` : ''}${step.current ? ' aria-current="step"' : ''}><span class="outline-marker" aria-hidden="true">${i + 1}</span><span class="outline-name">${step.title}</span><span class="outline-status">${step.current ? '当前' : i === current + 1 && step.status === '待进行' ? '下一步' : step.status}</span></button></li>`).join('');
 }
 document.addEventListener('click', event => {
   const button = event.target.closest('button'); if (!button) return;
@@ -199,6 +201,11 @@ document.addEventListener('click', event => {
     document.getElementById('layer-check-action').scrollIntoView({ block: 'nearest', behavior: 'instant' }); return;
   }
   const action = button.dataset.action;
+  if (action === 'outline-go') {
+    if (button.dataset.layer !== undefined) state.active = Number(button.dataset.layer);
+    outlineDialog.close();
+    return go(button.dataset.page);
+  }
   if (action === 'toggle-reference') {
     const record = submission(button.dataset.reference); if (!record) return;
     if (record.answerVisible) record.answerVisible = false; else revealAnswer(record);
@@ -235,7 +242,7 @@ document.addEventListener('click', event => {
     render(); document.querySelector(state.submissions[mode].answerVisible ? '.reference-answer' : '.result-inline').scrollIntoView({ block: 'nearest', behavior: 'instant' }); return;
   }
   if (action === 'finish-training') {
-    if (state.page !== 'canvas' || state.active !== 5 || firstUnfinishedLayer(state.items) !== 5) return;
+    if (state.page !== 'canvas' || state.active !== 5) return;
     if (!state.links.some(hasAnswerContent)) { document.getElementById('links-error').textContent = '请先填写至少一段关系，只有标点或空格无法评分；也可以跳过。'; return; }
     state.linkResults = state.links.map((text, i) => gradeConnection(i, text));
     submitAttempt(state.submissions.connections, { texts: [...state.links], scores: [...state.linkResults], at: new Date().toISOString() });

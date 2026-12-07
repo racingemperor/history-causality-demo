@@ -148,13 +148,8 @@
   }
   function firstUnfinishedLayer(items) { const i = items.findIndex(item => !item.feedback && !item.skipped); return i < 0 ? items.length : i; }
   function resolvePage(state, requested) {
-    if (requested === 'pre') return 'pre';
-    if (!state.pre && !state.skippedPre) return 'pre';
-    if (requested === 'canvas') return 'canvas';
-    if (!state.trained && !state.trainingFinished && !state.skippedTraining) return 'canvas';
-    if (requested === 'post') return 'post';
-    if (requested === 'map' && (state.skippedPost || state.submissions?.post.attempts.length)) return 'map';
-    return state.post || state.skippedPost ? 'report' : 'post';
+    const pages = ['pre', 'canvas', 'post', 'report', 'map'];
+    return pages.includes(requested) ? requested : pages.includes(state.page) ? state.page : 'pre';
   }
   const api = { analyze, hasAnswerContent, validateLayer, gradeEssay, gradeConnection, countRelations, firstUnfinishedLayer, resolvePage };
   scope.HistoryAssessment = api;

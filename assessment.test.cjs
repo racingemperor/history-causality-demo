@@ -71,19 +71,16 @@ test('a leading causal word does not turn a noun list into a full argument', () 
   assert.notEqual(result.dimensions[2], 3);
 });
 test('an explicit denial of the trigger does not pass as the trigger', () => assert.equal(validateLayer(0, '没有虎门销烟').ok, false));
-test('future pages stay gated until completion or an explicit skip', () => {
-  const state = { items: Array.from({length:5}, () => ({ok:false, skipped:false})) };
-  assert.equal(resolvePage(state, 'report'), 'pre');
-  assert.equal(resolvePage(state, 'map'), 'pre');
-  state.skippedPre = true; assert.equal(resolvePage(state, 'post'), 'canvas');
-  assert.equal(resolvePage(state, 'map'), 'canvas');
-  state.skippedTraining = true; assert.equal(resolvePage(state, 'report'), 'post');
-  assert.equal(resolvePage(state, 'map'), 'post');
-  state.skippedPost = true; assert.equal(resolvePage(state, 'report'), 'report');
-  assert.equal(resolvePage(state, 'map'), 'map');
-  state.skippedPost = false;
-  state.submissions = { post: { attempts: [{ text: '后测已提交' }] } };
-  assert.equal(resolvePage(state, 'map'), 'map');
+test('directory destinations are accessible before any answers are submitted', () => {
+  const state = { page: 'pre', items: Array.from({ length: 5 }, () => ({ ok: false, skipped: false })) };
+  const before = structuredClone(state);
+  for (const page of ['pre', 'canvas', 'post', 'report', 'map']) assert.equal(resolvePage(state, page), page);
+  assert.deepEqual(state, before, 'navigation must not complete, skip or score unanswered work');
+  assert.equal(resolvePage({ page: 'post' }, 'unknown'), 'post');
+});
+
+test('unfinished layers follow current submissions and explicit skips', () => {
+  const state = { items: Array.from({ length: 5 }, () => ({ ok: false, skipped: false })) };
   state.items[0].skipped = true; assert.equal(firstUnfinishedLayer(state.items), 1);
   state.items[1].feedback = { ok: false, type: 'incorrect' }; assert.equal(firstUnfinishedLayer(state.items), 2);
   state.items[1].feedback = null; assert.equal(firstUnfinishedLayer(state.items), 1);
