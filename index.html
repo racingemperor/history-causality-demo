@@ -7,7 +7,7 @@
   <meta name="description" content="建构——文科因果链推演训练器。从第一次鸦片战争出发，用自主填空、阶梯提示与因果图练习历史推理。">
   <title>建构——文科因果链推演训练器</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="./styles.css?v=13">
   <link rel="stylesheet" href="./causal-map.css?v=3">
   <script src="./assessment.js?v=9" defer></script>
   <script src="./logic.js?v=3" defer></script>
@@ -21,7 +21,7 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="课程与学习状态">
       <a class="brand" href="./" aria-label="建构 首页"><span class="brand-mark" aria-hidden="true">构</span><span><strong>建构</strong><small>文科因果链推演训练器</small></span></a>
-      <p class="sidebar-label">学习空间</p>
+      <div class="sidebar-tools"><button class="menu-button" id="outline-button" aria-label="学习目录" aria-haspopup="dialog" aria-controls="outline-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><p class="sidebar-label">学习空间</p></div>
       <div class="workspace-current" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>学习工作台</span></div>
       <p class="current-stage" id="current-stage" aria-label="当前学习内容"></p>
       <section class="sidebar-course" aria-labelledby="course-title">
@@ -34,7 +34,7 @@
     </aside>
     <div class="app-area">
       <header class="site-header">
-        <div class="header-location"><button class="menu-button" id="outline-button" aria-label="学习目录" aria-haspopup="dialog" aria-controls="outline-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1 class="header-product" aria-label="建构——文科因果链推演训练器"><strong>建构<span class="title-dash">——</span></strong><span>文科因果链推演训练器</span></h1></div>
+        <div class="header-location"><h1 class="header-product" aria-label="建构——文科因果链推演训练器"><strong>建构<span class="title-dash">——</span></strong><span>文科因果链推演训练器</span></h1></div>
         <button class="guide-button" id="about-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>学习说明</span></button>
       </header>
       <main id="main" tabindex="-1"></main>
@@ -47,7 +47,7 @@
   <dialog id="about-dialog" aria-labelledby="about-title">
     <div class="dialog-top"><span class="eyebrow">使用说明</span><button class="icon-button" id="close-about" aria-label="关闭学习说明">×</button></div>
     <h2 id="about-title">把“为什么”再往下问一层。</h2>
-    <p>左上角的三横线按钮可打开学习目录，查看完整流程和当前进度。</p>
+    <p>左侧悬浮栏中的三横线按钮可打开学习目录，查看完整流程和当前进度；滚动页面时入口保持可见。</p>
     <p class="art-credit">背景节选自 John Dower 的 1844 年历史地图，仅作时代氛围装饰。<a href="https://commons.wikimedia.org/wiki/File:Qing_China_1844.png" target="_blank" rel="noopener noreferrer">查看地图来源 ↗</a></p>
     <p>页面按顺序推进，只呈现当前内容。五层填空逐层展开，有效提交后即可继续，不要求答对或满分；可点击“返回上一层”回看或修改，答案、提示使用记录会保留，连接因果页也可返回第五层。后测提交前、提交后及补做时，底部均可返回推演或跳过进入回顾，已填写的内容会保留；回顾页可返回后测补做或修改。第一层的返回按钮不可用。如暂时没有思路，可以点击“跳过这一层”，也可以用页面上方的“跳过”略过当前阶段。跳过会记录为未完成，不会记作零分。</p>
     <p>提示默认收起，点击顶部“提示”才会显示。首次只展示轻提示，需要更多线索时，再点击“再看深提示”。可随时点击“收起提示”，重新展开不会增加使用次数；刷新或切换题目后默认收起。每层都有独立的两级线索；前后测与连接题提供作答方法提醒。提示使用情况也会随学习记录导出。五层走完后连接传导关系，再做同维度后测。</p>
