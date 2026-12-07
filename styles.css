@@ -273,7 +273,7 @@ dialog .notice { margin:22px 0; }
   .card-heading { align-items:flex-start; }
   .card-heading > span { display:none; }
   .notes-card h3 { line-height:1.8; }
-  .banner-art { width:135px; }
+  .banner-art { display:none; }
   .result-hero { align-items:flex-start; flex-direction:column; }
   .score-pair { gap:28px; }
 }
