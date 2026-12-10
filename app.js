@@ -1,4 +1,4 @@
-/* 建构 · History causality learning demo. Answers remain in the current browser. */
+/* History exam causality learning demo. Answers remain in the current browser. */
 'use strict';
 const { layers, hasAnswerContent, validateLayer, gradeEssay, gradeConnection, resolvePage, referenceAnswers } = HistoryLogic;
 const { submitAttempt, revealAnswer, revealAfterPost, scoreLayer, summarizePractice } = HistoryPractice;
@@ -253,8 +253,8 @@ document.addEventListener('click', event => {
   }
   if (action === 'continue-training' && state.page === 'canvas' && state.active === 5 && state.trainingFinished) { state.skippedTraining = false; return go('post'); }
   if (action === 'export' && state.page === 'report') {
-    const record = { title: '建构 · 第一次鸦片战争学习记录', exportedAt: new Date().toISOString(), scoringNotice: '按正确概念与传导关系给分，错误或未答到的要点计0分；未作答与跳过不记零分。', pre: state.pre ? { answer: state.preText, ...state.pre } : null, post: state.post ? { answer: state.postText, ...state.post } : null, drafts: { pre: state.preText, post: state.postText }, methodHints: state.methodHints, skipped: { pre: state.skippedPre, training: state.skippedTraining, post: state.skippedPost, connections: state.skippedLinks }, submissions: state.submissions, practiceScore: summarizePractice(state), connectionScores: state.linkResults, layers: state.items.map((item, i) => ({ layer: layers[i].title, ...item })), connections: state.links };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = '建构-鸦片战争-学习记录.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('学习记录已导出，包含原文、识别依据与提示使用情况。');
+    const record = { title: '高校历史生备考因果链推演训练小助手 · 第一次鸦片战争学习记录', exportedAt: new Date().toISOString(), scoringNotice: '按正确概念与传导关系给分，错误或未答到的要点计0分；未作答与跳过不记零分。', pre: state.pre ? { answer: state.preText, ...state.pre } : null, post: state.post ? { answer: state.postText, ...state.post } : null, drafts: { pre: state.preText, post: state.postText }, methodHints: state.methodHints, skipped: { pre: state.skippedPre, training: state.skippedTraining, post: state.skippedPost, connections: state.skippedLinks }, submissions: state.submissions, practiceScore: summarizePractice(state), connectionScores: state.linkResults, layers: state.items.map((item, i) => ({ layer: layers[i].title, ...item })), connections: state.links };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = '历史备考-鸦片战争-学习记录.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); toast('学习记录已导出，包含原文、识别依据与提示使用情况。');
   }
 });
 main.addEventListener('input', event => {
@@ -280,6 +280,13 @@ outlineDialog.addEventListener('click', event => {
 });
 document.getElementById('about-button').addEventListener('click', () => { voice.cancel(); resetArmed = false; document.getElementById('reset-help').textContent = ''; dialog.showModal(); });
 document.getElementById('close-about').addEventListener('click', () => dialog.close());
+
+const expertsDialog = document.getElementById('experts-dialog'), expertsButton = document.getElementById('experts-button');
+expertsButton.addEventListener('click', () => { voice.cancel(); expertsButton.setAttribute('aria-expanded', 'true'); expertsDialog.showModal(); });
+document.getElementById('close-experts').addEventListener('click', () => expertsDialog.close());
+expertsDialog.addEventListener('close', () => expertsButton.setAttribute('aria-expanded', 'false'));
+expertsDialog.addEventListener('click', event => { if (event.target === expertsDialog) { const rect = expertsDialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) expertsDialog.close(); } });
+
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
 document.getElementById('reset-button').addEventListener('click', () => { if (!resetArmed) { resetArmed = true; document.getElementById('reset-help').textContent = '再次点击将重新开始本次练习。可先关闭此窗口导出记录。'; return; } voice.cancel(); state = fresh(); hintsOpen = false; dialog.close(); render(); toast('已回到第一遍作答。'); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) voice.cancel(); });

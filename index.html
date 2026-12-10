@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3ecdf">
-  <meta name="description" content="建构——文科因果链推演训练器。从第一次鸦片战争出发，用自主填空、阶梯提示与因果图练习历史推理。">
-  <title>建构——文科因果链推演训练器</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=15">
-  <link rel="stylesheet" href="./causal-map.css?v=4">
+  <meta name="theme-color" content="#a5bd2c">
+  <meta name="description" content="高校历史生备考因果链推演训练小助手。从第一次鸦片战争出发，用五层推演、阶梯提示与因果图练习历史推理。">
+  <title>高校历史生备考因果链推演训练小助手</title>
+  <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./causal-map.css?v=5">
   <script src="./assessment.js?v=10" defer></script>
   <script src="./logic.js?v=3" defer></script>
   <script src="./voice.js?v=2" defer></script>
   <script src="./practice.js?v=4" defer></script>
   <script src="./causal-map.js?v=1" defer></script>
-  <script src="./app.js?v=18" defer></script>
+  <script src="./app.js?v=19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div class="app-shell">
     <aside class="sidebar" aria-label="课程与学习状态">
-      <a class="brand" href="./" aria-label="建构 首页"><span class="brand-mark" aria-hidden="true">构</span><span><strong>建构</strong><small>文科因果链推演训练器</small></span></a>
+      <a class="brand" href="./" aria-label="高校历史生备考因果链推演训练小助手 首页"><span class="brand-mark" aria-hidden="true">因</span><span><strong>历史备考</strong><small>因果链推演训练小助手</small></span></a>
       <div class="sidebar-tools"><button class="menu-button" id="outline-button" aria-label="学习目录" aria-haspopup="dialog" aria-controls="outline-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><p class="sidebar-label">学习空间</p></div>
       <div class="workspace-current" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>学习工作台</span></div>
       <p class="current-stage" id="current-stage" aria-label="当前学习内容"></p>
@@ -34,8 +34,11 @@
     </aside>
     <div class="app-area">
       <header class="site-header">
-        <div class="header-location"><h1 class="header-product" aria-label="建构——文科因果链推演训练器"><strong>建构<span class="title-dash">——</span></strong><span>文科因果链推演训练器</span></h1></div>
-        <button class="guide-button" id="about-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>学习说明</span></button>
+        <div class="header-location"><h1 class="header-product" aria-label="高校历史生备考因果链推演训练小助手"><strong>高校历史生备考</strong><span>因果链推演训练小助手</span></h1></div>
+        <div class="header-actions">
+          <button class="guide-button" id="experts-button" aria-label="专家校核知识库" title="专家校核知识库" aria-haspopup="dialog" aria-controls="experts-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><span>专家知识库</span></button>
+          <button class="guide-button" id="about-button" aria-label="学习说明" title="学习说明" aria-haspopup="dialog" aria-controls="about-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>学习说明</span></button>
+        </div>
       </header>
       <main id="main" tabindex="-1"></main>
     </div>
@@ -45,17 +48,30 @@
     <ol class="learning-outline" id="learning-outline"></ol>
   </dialog>
   <dialog id="about-dialog" aria-labelledby="about-title">
-    <div class="dialog-top"><span class="eyebrow">使用说明</span><button class="icon-button" id="close-about" aria-label="关闭学习说明">×</button></div>
-    <h2 id="about-title">把“为什么”再往下问一层。</h2>
-    <p>左侧悬浮栏中的三横线按钮可打开学习目录，点击任一环节即可跳转；切换保留已填写内容，不会自动提交或记作跳过。滚动页面时入口保持可见。</p>
-    <p class="art-credit">背景采用历史地图、广东商馆、舰船、清代银锭及蒸汽机图样，随题目切换，仅作主题装饰。<a href="https://commons.wikimedia.org/wiki/File:Qing_China_1844.png" target="_blank" rel="noopener noreferrer">查看地图来源 ↗</a> · <a href="https://github.com/racingemperor/history-causality-demo/blob/main/assets/README.md" target="_blank" rel="noopener noreferrer">全部素材来源 ↗</a></p>
-    <p>页面每次只呈现当前内容，可按顺序推进，也可通过目录自由跳转。五层填空逐层展开，有效提交后即可继续，不要求答对或满分；可点击“返回上一层”回看或修改，答案、提示使用记录会保留，连接因果页也可返回第五层。后测提交前、提交后及补做时，底部均可返回推演或跳过进入回顾，已填写的内容会保留；回顾页可返回后测补做或修改。第一层的返回按钮不可用。如暂时没有思路，可以点击“跳过这一层”，也可以用页面上方的“跳过”略过当前阶段。跳过会记录为未完成，不会记作零分。</p>
-    <p>提示默认收起，点击顶部“提示”才会显示。首次只展示轻提示，需要更多线索时，再点击“再看深提示”。可随时点击“收起提示”，重新展开不会增加使用次数；刷新或切换题目后默认收起。每层都有独立的两级线索；前后测与连接题提供作答方法提醒。提示使用情况也会随学习记录导出。五层走完后连接传导关系，再做同维度后测。</p>
-    <p>提交后测后，可点击“查看因果推理图”；跳过后测或全部题目后，学习回顾页同样提供导图入口。从深层根本动因沿箭头推到战争爆发和战后影响，点击节点可展开参考解释与自己的作答，再次点击收起。图中明确区分根本动因、导火索和出兵决策。学习回顾页也可再次打开导图，或返回后测补做。跳过的题目仍记录为未完成，不记零分。</p>
-    <p>作答框旁可点击“语音输入”，用普通话口述，再点“停止输入”。识别的文字可继续编辑。首次使用需允许麦克风；识别服务可能由浏览器在线提供，是否可用取决于浏览器、设备及网络。本网站不保存录音。不支持时，可使用手机键盘自带的语音输入。</p>
-    <div class="notice"><strong>关于这份演示</strong><p>按概念含义、同义表达、传导关系与时序辅助评分，不要求固定原句。正确要点给分，错误或未答到的要点计 0 分，部分正确保留相应得分。第一遍为前测：提交后显示分项得分，可选择查看参考答案。第二遍为后测：提交后直接展示参考答案，回顾页可查看全部题目的得分与答案。答案均可自行收起。推演与连接题默认只确认提交成功，最终回顾统一汇总9道练习中已评分题目的分数；不与前后测分数混加。可随时主动查看本题答案与得分，提交前也可看参考答案。查看答案不算提交、不产生分数或扣分；空白提交不算完成。静态网站源码公开。</p><p>本次页面内返回、跳过会保留作答与提交次数；刷新或重新打开会回到空白前测的第一次作答，不恢复旧进度。语音识别可能连接浏览器提供的在线服务，本网站不保存录音。可导出文字与评分记录。</p></div>
+    <div class="dialog-top guide-title"><h2 id="about-title">使用说明</h2><button class="icon-button" id="close-about" aria-label="关闭学习说明" autofocus>×</button></div>
+    <ol class="guide-timeline">
+      <li><h3><span>01</span> 打开目录</h3><p>左侧三横线打开学习目录，点击任一环节即可跳转；切换页面保留已填写内容。</p></li>
+      <li><h3><span>02</span> 五层推演</h3><p>按顺序填空，也可通过目录跳转。提交后点击“继续推导”进入下一层，不要求答对或满分，支持返回修改。</p></li>
+      <li><h3><span>03</span> 遇到困难</h3><p>可跳过当前层，未提交的题不记零分；第一层无法返回上一层。</p></li>
+      <li><h3><span>04</span> 查看提示</h3><p>轻提示、深提示分两级，默认收起。点击“提示”展开，再点“再看深提示”获取更多线索，可随时收起。</p></li>
+      <li><h3><span>05</span> 完成后测</h3><p>五层推演与因果连接后，进入同维度后测，再查看得分和因果推理图。也可通过目录直接复盘。</p></li>
+    </ol>
+    <section class="guide-rules" aria-labelledby="guide-rules-title"><h3 id="guide-rules-title">演示规则</h3><p>按概念、因果与时序评分，不要求原句。</p><p>前测显示分项得分，后测提交直接展示答案。</p><p>推演题分数独立统计，查看答案不扣分。</p></section>
+    <p class="guide-session-note">刷新页面会重新开始，学习记录可在得分回顾页导出。</p>
     <button id="reset-button" class="button secondary full-width">重新开始第一遍作答</button>
     <p class="reset-help" id="reset-help" role="status"></p>
+    <a class="guide-source" href="https://github.com/racingemperor/history-causality-demo/blob/main/assets/README.md" target="_blank" rel="noopener noreferrer">历史素材来源 ↗</a>
+  </dialog>
+  <dialog class="experts-dialog" id="experts-dialog" aria-labelledby="experts-title">
+    <div class="dialog-top"><span class="eyebrow">知识库 · 专家校核</span><button class="icon-button" id="close-experts" aria-label="关闭专家知识库" autofocus>×</button></div>
+    <h2 id="experts-title">让每一个知识点都有校核依据。</h2>
+    <p class="expert-scope">拟校核范围：平台全部知识点、因果链条、参考答案与评分要点。</p>
+    <p class="expert-placeholder-note">专家介绍框架 · 专家资料与实际校核记录待补充</p>
+    <div class="expert-grid">
+      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>××专家</h3><p class="expert-role">史实与文献校核</p><dl><div><dt>所属单位</dt><dd>待补充</dd></div><div><dt>学术职称</dt><dd>待补充</dd></div></dl><p class="expert-bio">专家简介、研究方向与代表成果待补充。</p><div class="expert-review"><strong>拟校核内容</strong><p>历史事件、史料来源与时间顺序。</p><span>校核记录待补充</span></div></article>
+      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>××专家</h3><p class="expert-role">因果逻辑校核</p><dl><div><dt>所属单位</dt><dd>待补充</dd></div><div><dt>学术职称</dt><dd>待补充</dd></div></dl><p class="expert-bio">专家简介、研究方向与代表成果待补充。</p><div class="expert-review"><strong>拟校核内容</strong><p>五层原因、传导关系与因果推理图。</p><span>校核记录待补充</span></div></article>
+      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>××专家</h3><p class="expert-role">题目与评分校核</p><dl><div><dt>所属单位</dt><dd>待补充</dd></div><div><dt>学术职称</dt><dd>待补充</dd></div></dl><p class="expert-bio">专家简介、研究方向与代表成果待补充。</p><div class="expert-review"><strong>拟校核内容</strong><p>参考答案、评分要点与阶梯提示。</p><span>校核记录待补充</span></div></article>
+    </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>

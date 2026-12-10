@@ -17,7 +17,7 @@
 .causal-node[open] .causal-expand-icon::after { content: '−'; }
 .causal-close-label, .causal-node[open] .causal-open-label { display: none; }
 .causal-node[open] .causal-close-label { display: inline; }
-.causal-node-0 { grid-area: 1 / 1; background: #e4dccbad; border-color: #b7a079; }
+.causal-node-0 { grid-area: 1 / 1; background: #dce6b3ad; border-color: #b7a079; }
 .causal-node-1 { grid-area: 1 / 3; }
 .causal-node-2 { grid-area: 1 / 5; }
 .causal-node-3 { grid-area: 3 / 5; border-color: #c7ab7d; background: #f6ecd7ad; }
