@@ -7,14 +7,14 @@
   <meta name="description" content="高校历史生备考因果链推演训练小助手。从第一次鸦片战争出发，用五层推演、阶梯提示与因果图练习历史推理。">
   <title>高校历史生备考因果链推演训练小助手</title>
   <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./styles.css?v=17">
   <link rel="stylesheet" href="./causal-map.css?v=5">
   <script src="./assessment.js?v=10" defer></script>
   <script src="./logic.js?v=3" defer></script>
   <script src="./voice.js?v=2" defer></script>
   <script src="./practice.js?v=4" defer></script>
   <script src="./causal-map.js?v=1" defer></script>
-  <script src="./app.js?v=19" defer></script>
+  <script src="./app.js?v=20" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -36,7 +36,7 @@
       <header class="site-header">
         <div class="header-location"><h1 class="header-product" aria-label="高校历史生备考因果链推演训练小助手"><strong>高校历史生备考</strong><span>因果链推演训练小助手</span></h1></div>
         <div class="header-actions">
-          <button class="guide-button" id="experts-button" aria-label="专家知识库" title="专家校核知识库" aria-haspopup="dialog" aria-controls="experts-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><span>专家知识库</span></button>
+          <button class="guide-button" id="experts-button" aria-label="专家知识库" title="相关领域学者介绍" aria-haspopup="dialog" aria-controls="experts-dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><span>专家知识库</span></button>
           <button class="guide-button" id="about-button" aria-label="学习说明" title="学习说明" aria-haspopup="dialog" aria-controls="about-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>学习说明</span></button>
         </div>
       </header>
@@ -60,17 +60,17 @@
     <p class="guide-session-note">刷新页面会重新开始，学习记录可在得分回顾页导出。</p>
     <button id="reset-button" class="button secondary full-width">重新开始第一遍作答</button>
     <p class="reset-help" id="reset-help" role="status"></p>
-    <a class="guide-source" href="https://github.com/racingemperor/history-causality-demo/blob/main/assets/README.md" target="_blank" rel="noopener noreferrer">历史素材来源 ↗</a>
+    <a class="guide-source" href="https://github.com/racingemperor/history-causality-demo/blob/main/assets/README.md" target="_blank" rel="noopener noreferrer">素材与图标说明 ↗</a>
   </dialog>
   <dialog class="experts-dialog" id="experts-dialog" aria-labelledby="experts-title">
-    <div class="dialog-top"><span class="eyebrow">知识库 · 专家校核</span><button class="icon-button" id="close-experts" aria-label="关闭专家知识库" autofocus>×</button></div>
-    <h2 id="experts-title">让每一个知识点都有校核依据。</h2>
-    <p class="expert-scope">拟校核范围：平台全部知识点、因果链条、参考答案与评分要点。</p>
-    <p class="expert-placeholder-note">专家介绍框架 · 专家资料与实际校核记录待补充</p>
+    <div class="dialog-top"><span class="eyebrow">专家知识库</span><button class="icon-button" id="close-experts" aria-label="关闭专家知识库" autofocus>×</button></div>
+    <h2 id="experts-title">认识相关领域的学者</h2>
+    <p class="expert-scope">了解中国近代史、翻译史与历史教育的相关研究。</p>
+    <p class="expert-disclosure">介绍整理自公开学术资料；收录不代表学者参与本平台校核或为平台背书。</p>
     <div class="expert-grid">
-      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>××专家</h3><p class="expert-role">史实与文献校核</p><dl><div><dt>所属单位</dt><dd>待补充</dd></div><div><dt>学术职称</dt><dd>待补充</dd></div></dl><p class="expert-bio">专家简介、研究方向与代表成果待补充。</p><div class="expert-review"><strong>拟校核内容</strong><p>历史事件、史料来源与时间顺序。</p><span>校核记录待补充</span></div></article>
-      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>××专家</h3><p class="expert-role">因果逻辑校核</p><dl><div><dt>所属单位</dt><dd>待补充</dd></div><div><dt>学术职称</dt><dd>待补充</dd></div></dl><p class="expert-bio">专家简介、研究方向与代表成果待补充。</p><div class="expert-review"><strong>拟校核内容</strong><p>五层原因、传导关系与因果推理图。</p><span>校核记录待补充</span></div></article>
-      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>××专家</h3><p class="expert-role">题目与评分校核</p><dl><div><dt>所属单位</dt><dd>待补充</dd></div><div><dt>学术职称</dt><dd>待补充</dd></div></dl><p class="expert-bio">专家简介、研究方向与代表成果待补充。</p><div class="expert-review"><strong>拟校核内容</strong><p>参考答案、评分要点与阶梯提示。</p><span>校核记录待补充</span></div></article>
+      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>崔志海</h3><p class="expert-role">晚清史与近代思想史</p><dl><div><dt>学术机构</dt><dd>南开大学历史学院</dd></div><div><dt>学术身份</dt><dd>教授、博士生导师</dd></div></dl><p class="expert-bio">研究晚清政治史、晚清中美关系史与中国近代思想史。</p><div class="expert-related"><strong>关联学习主题</strong><p>理解晚清政治与思想背景，分析历史事件的条件与影响。</p><a class="expert-source" href="https://history.nankai.edu.cn/2024/1218/c16089a559968/page.htm" target="_blank" rel="noopener noreferrer" aria-label="崔志海：官方介绍（新窗口）">官方介绍 ↗</a></div></article>
+      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>王宏志</h3><p class="expert-role">翻译史与近代中外交流</p><dl><div><dt>学术机构</dt><dd>香港中文大学翻译系</dd></div><div><dt>学术身份</dt><dd>荣休教授</dd></div></dl><p class="expert-bio">专长翻译史，研究晚清以来的中国翻译史，著有《翻译与近代中国》。</p><div class="expert-related"><strong>关联学习主题</strong><p>从语言、译文与文献的角度，理解近代中外交流。</p><a class="expert-source" href="https://www.cpr.cuhk.edu.hk/tc/expert/wong-wang-chi/" target="_blank" rel="noopener noreferrer" aria-label="王宏志：官方介绍（新窗口）">官方介绍 ↗</a> <a class="expert-source" href="https://www.sues.edu.cn/40/d0/c17463a147664/page.htm" target="_blank" rel="noopener noreferrer" aria-label="王宏志：研究介绍（新窗口）">研究介绍 ↗</a></div></article>
+      <article class="expert-card"><div class="expert-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><h3>黄牧航</h3><p class="expert-role">历史课程与教学</p><dl><div><dt>学术机构</dt><dd>华南师范大学历史文化学院</dd></div><div><dt>学术身份</dt><dd>教授</dd></div></dl><p class="expert-bio">主要研究中学历史课程与教学论、历史教师教育，关注历史学科命题的原理与方法。</p><div class="expert-related"><strong>关联学习主题</strong><p>为历史理解训练、分层提问与学习评价提供教学研究视角。</p><a class="expert-source" href="https://www.hbnu.edu.cn/2026/0911/c6729a199408/page.htm" target="_blank" rel="noopener noreferrer" aria-label="黄牧航：官方介绍（新窗口）">官方介绍 ↗</a></div></article>
     </div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

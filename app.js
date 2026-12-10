@@ -54,8 +54,7 @@ function updateHints() {
 }
 function pageHeader(eyebrow, title, intro, meta) {
   const isQuestion = ['pre', 'canvas', 'post'].includes(state.page);
-  const theme = document.body.dataset.theme;
-  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="archive-compass"><span>N</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div><p>1840 <span>—</span> 1842</p></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content" data-theme="${theme}">${isQuestion ? `<div class="study-tools"><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
+  return `<header class="page-header"><div class="page-top"><span class="eyebrow">${eyebrow}</span><span class="page-meta">${meta}</span></div><div class="lesson-banner"><div class="banner-copy"><p class="banner-course">第一次鸦片战争 <span>·</span> 用推导理解历史</p><h2 class="page-heading">${title}</h2><p class="intro">${intro}</p></div><div class="banner-art" aria-hidden="true"><div class="archive-compass"><span>N</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></div><p>1840 <span>—</span> 1842</p></div></div></header><div class="learning-layout${isQuestion ? '' : ' wide-layout'}"><article class="learning-content">${isQuestion ? `<div class="study-tools"><div class="page-tools"><button class="hint-button header-hint" data-action="toggle-hints" aria-controls="page-hints" aria-expanded="${hintsOpen}">${hintButtonText()}</button><button class="skip-button" data-action="skip-stage" aria-label="跳过当前阶段">跳过 <span aria-hidden="true">↗</span></button></div></div>${hintPanel()}` : ''}`;
 }
 const footer = () => `</article>${['pre', 'canvas', 'post'].includes(state.page) ? '<aside class="learning-rail" id="learning-rail" aria-label="本次学习概览">' + learningOverview() + '</aside>' : ''}</div>`;
 function learningOverview() {
@@ -160,7 +159,6 @@ function reportPage() {
 function render() {
   voice.cancel(); state.page = resolvePage(state, state.page);
   document.body.dataset.page = state.page;
-  document.body.dataset.theme = state.page === 'canvas' ? state.active < 5 ? layers[state.active].id : 'connections' : state.page;
   document.getElementById('current-stage').textContent = { pre: '当前 · 初始思考', canvas: state.active === 5 ? '当前 · 连接因果' : '当前 · 因果推演', post: '当前 · 迁移检验', report: '当前 · 学习回顾', map: '当前 · 因果复盘' }[state.page];
   main.innerHTML = state.page === 'pre' ? testPage('pre') : state.page === 'canvas' ? canvasPage() : state.page === 'post' ? testPage('post') : state.page === 'map' ? causalMapPage() : reportPage();
 }
